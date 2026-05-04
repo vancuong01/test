@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm Cắt Lớp Vi Tính</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            min-height: 400px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #555;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.05em;
+        }
+        .option:hover:not(.disabled) {
+            background-color: #f0f8ff;
+            border-color: #3498db;
+        }
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            pointer-events: none;
+        }
+        .option.wrong {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+            pointer-events: none;
+        }
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e2e3e5;
+            border-left: 5px solid #6c757d;
+            border-radius: 4px;
+            display: none;
+            font-size: 1em;
+            animation: fadeIn 0.5s;
+        }
+        .btn-next {
+            display: none;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            float: right;
+            transition: background 0.3s;
+        }
+        .btn-next:hover {
+            background-color: #2980b9;
+        }
+        .result-screen {
+            text-align: center;
+            display: none;
+        }
+        .result-screen h2 {
+            color: #28a745;
+            font-size: 2em;
+        }
+        .btn-restart {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài Test Cắt Lớp Vi Tính</h1>
+    
+    <div id="quiz-area">
+        <div class="header-info">
+            <span id="question-counter">Câu: 1/10</span>
+            <span id="score-counter">Điểm: 0</span>
+        </div>
+        
+        <div id="question-block">
+            <!-- Nội dung câu hỏi và đáp án sẽ được chèn vào đây -->
+        </div>
+        
+        <div class="clearfix">
+            <button id="btn-next" class="btn-next" onclick="nextQuestion()">Câu tiếp theo ❯</button>
+        </div>
+    </div>
+
+    <div id="result-area" class="result-screen">
+        <h2>Hoàn thành bài test!</h2>
+        <p id="final-score" style="font-size: 1.2em;"></p>
+        <button class="btn-restart" onclick="restartQuiz()">Làm lại bài</button>
+    </div>
+</div>
+
+<script>
+    // Dữ liệu câu hỏi (Trích xuất từ tài liệu của bạn)
+    const originalQuizData = [
+        {
+            question: "Thế hệ máy cắt lớp vinh tính nào có dãy đầu dò xếp thành một cung đối diện với nguồn phát tia X:",
+            options: ["Thế hệ 1", "Thế hệ 2", "Thế hệ 3", "Thế hệ 4"],
+            answer: 2, 
+            explanation: ""
+        },
+        {
+            question: "Tái tạo nhiều mặt phẳng được kí hiệu là:",
+            options: ["MIP (chiếu cường độ tối đa/tối thiểu)", "VR (3D với biểu hiện khối)", "MPR (tái tạo nhiều mặt phẳng)", "3D"],
+            answer: 2,
+            explanation: "MPR là viết tắt của tái tạo nhiều mặt phẳng."
+        },
+        {
+            question: "Vị trí tiêm adrenalin khi xảy ra sốc phản vệ:",
+            options: ["Bắp tay", "Dưới da bụng", "Mặt trước bên 1/3 giữa đùi", "Mông"],
+            answer: 2,
+            explanation: "Sốc phản vệ là phản ứng cấp tính toàn thể, cần được xử trí và cấp cứu kịp thời. Adrenalin là thuốc thiết yếu, quan trọng hàng đầu cứu sống người bệnh bị phản vệ, phải được tiêm bắp ngay khi chẩn đoán phản vệ từ độ II trở lên. Sử dụng Adrenalin ống 0,5-1mg tiêm bắp vào mặt trước bên đùi."
+        },
+        {
+            question: "Đường kính bình thường của động mạch chủ ngực thường là:",
+            options: ["2.5 - 3cm", "3 - 3.5cm", "3.5 - 4mm", "4 - 4.5mm"],
+            answer: 0,
+            explanation: "Đường kính trung bình ĐMC là 14-30 mm (2.5 - 3cm). Đoạn giữa ĐMC xuống: 24 – 30 mm. ĐMC lên: 28,5 mm. Đoạn ngay cơ hoành: 24 – 27 mm."
+        },
+        {
+            question: "Chụp thực quản trong cắt lớp vi tính cần sử dụng thêm phương pháp:",
+            options: ["Uống nước", "Uống barisulfat", "Phồng miệng", "Há to"],
+            answer: 1,
+            explanation: "Chất tương phản bari-sulfat thì được nuốt hoặc uống để làm tăng độ tương phản hình ảnh chụp CT của đường tiêu hóa như hầu họng, thực quản, dạ dày, ruột non và ruột già (đại tràng). Bari-sulfat là chất tương phản phổ biến nhất được dùng qua đường uống."
+        },
+        {
+            question: "Chia gan trên cắt lớp vi tính dựa trên mốc giải phẫu nào:",
+            options: ["Tĩnh mạch trên gan", "Tinh mạch cửa", "Đường mật", "A và B"],
+            answer: 3,
+            explanation: "Dựa theo quan điểm không gian 3 chiều của sự phân bố các nhánh tĩnh mạch cửa và tĩnh mạch gan, chia gan thành 8 hạ phân thùy. Các nhánh tĩnh mạch gan chia ra thành 2 thùy (thùy gan phải và thùy gan trái) và 5 phân thùy (đuôi, bên, giữa, trước, sau)."
+        },
+        {
+            question: "Phân chia tầng trên và tầng dưới của gan dựa trên:",
+            options: ["Tĩnh mạch trên gan", "Tinh mạch cửa", "Đường mật", "A và B"],
+            answer: 1,
+            explanation: "Các tĩnh mạch cửa phải và trái chia các phân thùy thành hai hạ phân thùy trên và dưới, trừ phân thì giữa. Các hạ phân thùy được đánh số theo chiều kim đồng hồ Nếu nhìn từ hướng phía trước, thứ tự từ I là hạ phân thùy đuôi đến VIII."
+        },
+        {
+            question: "Hình ảnh thường gặp của u máu trong thì muộn là:",
+            options: ["Không ngấm thuốc", "Ngấm thuốc đều", "Giảm tỉ trọng", "Ngấm viền"],
+            answer: 2,
+            explanation: "CT thường cho thấy hình ảnh khối giảm tỉ trọng ranh giới rõ; khi tiêm thuốc cản quang, lúc đầu có hình ảnh ngấm thuốc ở ngoại vi sau đó tiến dần về phía trung tâm."
+        },
+        {
+            question: "Vôi hóa nhu mô tụy thường gặp trong nền bệnh lý:",
+            options: ["Viêm tụy cấp", "Viêm tụy mạn", "Nang tụy", "U tụy"],
+            answer: 1,
+            explanation: "Viêm tụy mạn là sự xuất hiện của nhiều nốt xơ hóa khu trú hay lan tỏa tổ chức tụy, kèm theo nốt vôi hóa nhu mô rải rác, tổn thương không hồi phục và tiến triển nhiều đợt. Ngoài ra, siêu âm ta thấy vôi hóa: trong ống tụy và nhu mô."
+        },
+        {
+            question: "Xương cổ chân có tất cả bao nhiêu xương:",
+            options: ["7", "8", "9", "10"],
+            answer: 0,
+            explanation: "Xếp thành 2 hàng: hàng sau và hàng trước. Hàng sau có 2 xương: xương sên, xương gót. Hàng trước có 5 xương: xương hộp, xương ghe, 3 xương chêm."
+        }
+    ];
+
+    let quizData = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    // Hàm thuật toán xáo trộn mảng (Fisher-Yates)
+    function shuffleArray(array) {
+        let shuffled = [...array];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+    }
+
+    // Khởi tạo bài trắc nghiệm
+    function initQuiz() {
+        quizData = shuffleArray(originalQuizData); // Xáo trộn câu hỏi
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById('result-area').style.display = 'none';
+        document.getElementById('quiz-area').style.display = 'block';
+        updateScore();
+        loadQuestion();
+    }
+
+    // Tải câu hỏi hiện tại lên giao diện
+    function loadQuestion() {
+        const questionBlock = document.getElementById('question-block');
+        const btnNext = document.getElementById('btn-next');
+        const counter = document.getElementById('question-counter');
+        
+        btnNext.style.display = 'none'; // Ẩn nút Next khi mới load câu hỏi
+        questionBlock.innerHTML = ''; // Xóa nội dung cũ
+        
+        counter.innerText = `Câu: ${currentQuestionIndex + 1} / ${quizData.length}`;
+        const currentData = quizData[currentQuestionIndex];
+
+        // Tạo phần chữ câu hỏi
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.innerText = currentData.question;
+        questionBlock.appendChild(qText);
+
+        // Tạo các tùy chọn đáp án
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'options';
+
+        currentData.options.forEach((optionText, index) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option';
+            optDiv.innerText = `${String.fromCharCode(65 + index)}. ${optionText}`;
+            
+            optDiv.onclick = () => selectAnswer(optDiv, index, currentData.answer, currentData.explanation, optionsContainer);
+            optionsContainer.appendChild(optDiv);
+        });
+
+        questionBlock.appendChild(optionsContainer);
+
+        // Khung giải thích (ẩn ban đầu)
+        const expDiv = document.createElement('div');
+        expDiv.id = 'explanation-box';
+        expDiv.className = 'explanation';
+        if(currentData.explanation) {
+            expDiv.innerHTML = `<strong>Giải thích:</strong> ${currentData.explanation}`;
+        }
+        questionBlock.appendChild(expDiv);
+    }
+
+    // Xử lý khi người dùng chọn đáp án
+    function selectAnswer(selectedDiv, selectedIndex, correctIndex, explanationText, optionsContainer) {
+        const allOptions = optionsContainer.querySelectorAll('.option');
+        
+        // Vô hiệu hóa tất cả các nút
+        allOptions.forEach(opt => opt.classList.add('disabled'));
+
+        // Kiểm tra đúng sai
+        if (selectedIndex === correctIndex) {
+            selectedDiv.classList.add('correct');
+            score++;
+            updateScore();
+        } else {
+            selectedDiv.classList.add('wrong');
+            // Hiện đáp án đúng
+            allOptions[correctIndex].classList.add('correct');
+        }
+
+        // Hiện giải thích nếu có
+        const expBox = document.getElementById('explanation-box');
+        if (explanationText !== "") {
+            expBox.style.display = 'block';
+        }
+
+        // Hiện nút "Câu tiếp theo"
+        document.getElementById('btn-next').style.display = 'block';
+    }
+
+    // Chuyển sang câu tiếp theo
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < quizData.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    // Cập nhật hiển thị điểm
+    function updateScore() {
+        document.getElementById('score-counter').innerText = `Điểm: ${score}`;
+    }
+
+    // Hiển thị kết quả cuối cùng
+    function showResult() {
+        document.getElementById('quiz-area').style.display = 'none';
+        const resultArea = document.getElementById('result-area');
+        resultArea.style.display = 'block';
+        document.getElementById('final-score').innerText = `Bạn đã làm đúng ${score} trên tổng số ${quizData.length} câu.`;
+    }
+
+    // Bắt đầu lại
+    function restartQuiz() {
+        initQuiz();
+    }
+
+    // Chạy init khi trang vừa load xong
+    window.onload = initQuiz;
+
+</script>
+
+</body>
+</html>
