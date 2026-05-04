@@ -137,13 +137,11 @@
     
     <div id="quiz-area">
         <div class="header-info">
-            <span id="question-counter">Câu: 1/10</span>
+            <span id="question-counter">Câu: 1/49</span>
             <span id="score-counter">Điểm: 0</span>
         </div>
         
-        <div id="question-block">
-            <!-- Nội dung câu hỏi và đáp án sẽ được chèn vào đây -->
-        </div>
+        <div id="question-block"></div>
         
         <div class="clearfix">
             <button id="btn-next" class="btn-next" onclick="nextQuestion()">Câu tiếp theo ❯</button>
@@ -158,75 +156,64 @@
 </div>
 
 <script>
-    // Dữ liệu câu hỏi (Trích xuất từ tài liệu của bạn)
+    // Toàn bộ 49 câu hỏi trích xuất từ tài liệu
     const originalQuizData = [
-        {
-            question: "Thế hệ máy cắt lớp vinh tính nào có dãy đầu dò xếp thành một cung đối diện với nguồn phát tia X:",
-            options: ["Thế hệ 1", "Thế hệ 2", "Thế hệ 3", "Thế hệ 4"],
-            answer: 2, 
-            explanation: ""
-        },
-        {
-            question: "Tái tạo nhiều mặt phẳng được kí hiệu là:",
-            options: ["MIP (chiếu cường độ tối đa/tối thiểu)", "VR (3D với biểu hiện khối)", "MPR (tái tạo nhiều mặt phẳng)", "3D"],
-            answer: 2,
-            explanation: "MPR là viết tắt của tái tạo nhiều mặt phẳng."
-        },
-        {
-            question: "Vị trí tiêm adrenalin khi xảy ra sốc phản vệ:",
-            options: ["Bắp tay", "Dưới da bụng", "Mặt trước bên 1/3 giữa đùi", "Mông"],
-            answer: 2,
-            explanation: "Sốc phản vệ là phản ứng cấp tính toàn thể, cần được xử trí và cấp cứu kịp thời. Adrenalin là thuốc thiết yếu, quan trọng hàng đầu cứu sống người bệnh bị phản vệ, phải được tiêm bắp ngay khi chẩn đoán phản vệ từ độ II trở lên. Sử dụng Adrenalin ống 0,5-1mg tiêm bắp vào mặt trước bên đùi."
-        },
-        {
-            question: "Đường kính bình thường của động mạch chủ ngực thường là:",
-            options: ["2.5 - 3cm", "3 - 3.5cm", "3.5 - 4mm", "4 - 4.5mm"],
-            answer: 0,
-            explanation: "Đường kính trung bình ĐMC là 14-30 mm (2.5 - 3cm). Đoạn giữa ĐMC xuống: 24 – 30 mm. ĐMC lên: 28,5 mm. Đoạn ngay cơ hoành: 24 – 27 mm."
-        },
-        {
-            question: "Chụp thực quản trong cắt lớp vi tính cần sử dụng thêm phương pháp:",
-            options: ["Uống nước", "Uống barisulfat", "Phồng miệng", "Há to"],
-            answer: 1,
-            explanation: "Chất tương phản bari-sulfat thì được nuốt hoặc uống để làm tăng độ tương phản hình ảnh chụp CT của đường tiêu hóa như hầu họng, thực quản, dạ dày, ruột non và ruột già (đại tràng). Bari-sulfat là chất tương phản phổ biến nhất được dùng qua đường uống."
-        },
-        {
-            question: "Chia gan trên cắt lớp vi tính dựa trên mốc giải phẫu nào:",
-            options: ["Tĩnh mạch trên gan", "Tinh mạch cửa", "Đường mật", "A và B"],
-            answer: 3,
-            explanation: "Dựa theo quan điểm không gian 3 chiều của sự phân bố các nhánh tĩnh mạch cửa và tĩnh mạch gan, chia gan thành 8 hạ phân thùy. Các nhánh tĩnh mạch gan chia ra thành 2 thùy (thùy gan phải và thùy gan trái) và 5 phân thùy (đuôi, bên, giữa, trước, sau)."
-        },
-        {
-            question: "Phân chia tầng trên và tầng dưới của gan dựa trên:",
-            options: ["Tĩnh mạch trên gan", "Tinh mạch cửa", "Đường mật", "A và B"],
-            answer: 1,
-            explanation: "Các tĩnh mạch cửa phải và trái chia các phân thùy thành hai hạ phân thùy trên và dưới, trừ phân thì giữa. Các hạ phân thùy được đánh số theo chiều kim đồng hồ Nếu nhìn từ hướng phía trước, thứ tự từ I là hạ phân thùy đuôi đến VIII."
-        },
-        {
-            question: "Hình ảnh thường gặp của u máu trong thì muộn là:",
-            options: ["Không ngấm thuốc", "Ngấm thuốc đều", "Giảm tỉ trọng", "Ngấm viền"],
-            answer: 2,
-            explanation: "CT thường cho thấy hình ảnh khối giảm tỉ trọng ranh giới rõ; khi tiêm thuốc cản quang, lúc đầu có hình ảnh ngấm thuốc ở ngoại vi sau đó tiến dần về phía trung tâm."
-        },
-        {
-            question: "Vôi hóa nhu mô tụy thường gặp trong nền bệnh lý:",
-            options: ["Viêm tụy cấp", "Viêm tụy mạn", "Nang tụy", "U tụy"],
-            answer: 1,
-            explanation: "Viêm tụy mạn là sự xuất hiện của nhiều nốt xơ hóa khu trú hay lan tỏa tổ chức tụy, kèm theo nốt vôi hóa nhu mô rải rác, tổn thương không hồi phục và tiến triển nhiều đợt. Ngoài ra, siêu âm ta thấy vôi hóa: trong ống tụy và nhu mô."
-        },
-        {
-            question: "Xương cổ chân có tất cả bao nhiêu xương:",
-            options: ["7", "8", "9", "10"],
-            answer: 0,
-            explanation: "Xếp thành 2 hàng: hàng sau và hàng trước. Hàng sau có 2 xương: xương sên, xương gót. Hàng trước có 5 xương: xương hộp, xương ghe, 3 xương chêm."
-        }
+        { question: "1. Thế hệ máy cắt lớp vinh tính nào có dãy đầu dò xếp thành một cung đối diện với nguồn phát tia X:", options: ["Thế hệ 1", "Thế hệ 2", "Thế hệ 3", "Thế hệ 4"], answer: 2, explanation: "" },
+        { question: "2. Mắt thường chúng ta có thể phân biệt được từ đen đến trắng bao nhiêu mức độ khác nhau:", options: ["10 - 20", "12 - 20", "13 - 21", "14 - 21"], answer: 1, explanation: "" },
+        { question: "3. Điện áp thường được sử dụng trong cắt lớp vinh tính trong khoảng:", options: ["28 - 500 mAs", "38 - 500 mAs", "48 - 500 mAs", "58 - 500 mAs"], answer: 0, explanation: "" },
+        { question: "4. Tái tạo nhiều mặt phẳng được kí hiệu là:", options: ["MIP", "VR", "MPR", "3D"], answer: 2, explanation: "MPR (tái tạo nhiều mặt phẳng)." },
+        { question: "5. Thời gian thuốc từ cánh tay đến thất trái (Tần số tim 75 lần/phút):", options: ["9s", "10s", "11s", "12s"], answer: 1, explanation: "" },
+        { question: "6. Liều tiêm adrenalin khi xảy ra sốc phản vệ khi tiêm thuốc cản quang (Adrenalin ống 1ml =1mg):", options: ["1/3 ống", "1/2 ống", "3/4 ống", "1.5 ống"], answer: 1, explanation: "" },
+        { question: "7. Vị trí tiêm adrenalin khi xảy ra sốc phản vệ:", options: ["Bắp tay", "Dưới da bụng", "Mặt trước bên 1/3 giữa đùi", "Mông"], answer: 2, explanation: "Sốc phản vệ là phản ứng cấp tính toàn thể. Adrenalin là thuốc thiết yếu... phải được tiêm bắp ngay khi chẩn đoán phản vệ từ độ II trở lên. Sử dụng Adrenalin ống 0,5-1mg tiêm bắp vào mặt trước bên đùi." },
+        { question: "8. Lượng nước cất dùng pha loãng adrenalin 1ml để tiêm tĩnh mạch khi tiêm bắp không hiệu quả là:", options: ["8ml", "9ml", "10ml", "11ml"], answer: 1, explanation: "Pha loãng với 9ml nước cất thành dung dịch 10ml để tiêm tĩnh mạch chậm." },
+        { question: "9. Điều cần chú ý nhất trước khi quyết định việc tiêm thuốc cản quang cho bệnh nhân:", options: ["Tiền sử dị ứng", "Chức năng thận", "Hen", "Huyết áp"], answer: 0, explanation: "" },
+        { question: "10. Chụp cắt lớp vi tính lồng ngực tiến hành trong thì hô hấp nào của bệnh nhân:", options: ["Hít vào", "Thở ra", "Hít vào nín thở", "Thở đều"], answer: 2, explanation: "" },
+        { question: "11. Chụp mạch phổi tiến hành trong thì hô hấp nào của bệnh nhân:", options: ["Hít vào", "Thở ra", "Hít vào nín thở", "Thở đều"], answer: 2, explanation: "" },
+        { question: "12. Độ dày lát cắt trong chụp cắt lớp vi tính lồng ngực phân giải cao khoảng:", options: ["0.6 - 1.2mm", "0.8 - 1.4mm", "1 - 1.5mm", "2 - 2.5mm"], answer: 2, explanation: "" },
+        { question: "13. Đường kính bình thường của động mạch chủ ngực thường là:", options: ["2.5 - 3cm", "3 - 3.5cm", "3.5 - 4mm", "4 - 4.5mm"], answer: 0, explanation: "Đường kính trung bình ĐMC là 14-30 mm. Đoạn giữa ĐMC xuống: 24 – 30 mm. ĐMC lên: 28,5 mm. Đoạn ngay cơ hoành: 24 – 27 mm." },
+        { question: "14. Chụp xoang thường được tái dựng cửa sổ hướng nào để thể hiện tổn thương trên phim:", options: ["Coronal", "Sagittal", "VR", "Mip"], answer: 0, explanation: "" },
+        { question: "15. Tỷ trọng đo được của ổ máu tụ thường nằm trong khoảng:", options: ["30 - 40 HU", "40 - 50 HU", "60 - 70 HU", "80 - 90 HU"], answer: 2, explanation: "" },
+        { question: "16. Máu tụ ngoài màng cứng có hình ảnh trên cắt lớp vi tính là:", options: ["Thấu kính 2 mặt lồi", "Hình liềm", "Vùng giảm tỉ trọng", "Hình tròn"], answer: 0, explanation: "" },
+        { question: "17. Máu tụ dưới màng cứng có hình ảnh trên cắt lớp vi tính là:", options: ["Thấu kính 2 mặt lồi", "Hình liềm", "Vùng giảm tỉ trọng", "Hình tròn"], answer: 1, explanation: "" },
+        { question: "18. Ổ nhôi máu não trên cắt lớp có hình ảnh là:", options: ["Thấu kính 2 mặt lồi", "Hình liềm", "Vùng giảm tỉ trọng", "Hình tròn"], answer: 2, explanation: "" },
+        { question: "19. Liều thuốc cản quang dùng đường tĩnh mạch trong cắt lớp vi tính ổ bụng là:", options: ["0.5-1ml/kg", "1-1.5ml/kg", "1.5-2ml/kg", "2-2.5ml/kg"], answer: 2, explanation: "" },
+        { question: "20. Chụp thực quản trong cắt lớp vi tính cần sử dụng thêm phương pháp:", options: ["Uống nước", "Uống barisulfat", "Phồng miệng", "Há to"], answer: 1, explanation: "Chất tương phản bari-sulfat thì được nuốt hoặc uống để làm tăng độ tương phản hình ảnh chụp CT của đường tiêu hóa như hầu họng, thực quản... Bari-sulfat là chất tương phản phổ biến nhất được dùng qua đường uống." },
+        { question: "21. Thì động mạch cắt lớp vi tính gan diễn ra ở giây thứ bao nhiêu sau khi tiêm:", options: ["10-15s", "15-20s", "20-30s", "15-30s"], answer: 2, explanation: "" },
+        { question: "22. Thì tĩnh mạch cửa cắt lớp vi tính gan diễn ra ở giây thứ bao nhiêu sau khi tiêm:", options: ["30-40s", "40-45s", "40-50s", "40-60s"], answer: 3, explanation: "" },
+        { question: "23. Thì muộn trong cắt lớp vinh tính gan diễn ra ở giây thứ bao nhiêu sau khi tiêm:", options: ["1 - 2 phút", "2 - 3 phút", "3 - 4 phút", "4 - 5 phút"], answer: 2, explanation: "" },
+        { question: "24. Chia gan trên cắt lớp vi tính dựa trên mốc giải phẫu nào:", options: ["Tĩnh mạch trên gan", "Tinh mạch cửa", "Đường mật", "A và B"], answer: 3, explanation: "Dựa theo quan điểm không gian 3 chiều của sự phân bố các nhánh tĩnh mạch cửa và tĩnh mạch gan, chia gan thành 8 hạ phân thùy." },
+        { question: "25. Phân chia tầng trên và tầng dưới của gan dựa trên:", options: ["Tĩnh mạch trên gan", "Tinh mạch cửa", "Đường mật", "A và B"], answer: 1, explanation: "Các tĩnh mạch cửa phải và trái chia các phân thùy thành hai hạ phân thùy trên và dưới, trừ phân thùy giữa." },
+        { question: "26. Gan nhiễm mỡ biểu hiện khi tỉ trọng gan giảm xuống dưới mức:", options: ["30 HU", "40 HU", "50 HU", "60 HU"], answer: 1, explanation: "" },
+        { question: "27. Xâm lấn tĩnh mạch cửa gan thường diễn ra trong bệnh lý nào:", options: ["HCC", "FNH", "U máu", "Sán lá gan"], answer: 0, explanation: "" },
+        { question: "28. Hình ảnh thường gặp của u máu trong thì muộn là:", options: ["Không ngấm thuốc", "Ngấm thuốc đều", "Giảm tỉ trọng", "Ngấm viền"], answer: 1, explanation: "CT thường cho thấy hình ảnh khối giảm tỉ trọng ranh giới rõ; khi tiêm thuốc cản quang, lúc đầu có hình ảnh ngấm thuốc ở ngoại vi sau đó tiến dần về phía trung tâm." },
+        { question: "29. Khối ngấm thuốc nhanh thải thuốc mạnh thường có ở trong bệnh lí gan nào:", options: ["U máu", "HCC", "FNH", "Gan nhiễm mỡ"], answer: 1, explanation: "" },
+        { question: "30. Trong bệnh lí viêm tụy cấp chuẩn bị bệnh nhân cần chú ý:", options: ["Cho uống nước", "Hạn chế ăn uống", "Uống barasulfat", "Uống thuốc cản quang tan trong nước"], answer: 0, explanation: "" },
+        { question: "31. Vôi hóa nhu mô tụy thường gặp trong nền bệnh lý:", options: ["Viêm tụy cấp", "Viêm tụy mạn", "Nang tụy", "U tụy"], answer: 1, explanation: "Viêm tụy mạn là sự xuất hiện của nhiều nốt xơ hóa khu trú hay lan tỏa tổ chức tụy, kèm theo nốt vôi hóa nhu mô rải rác..." },
+        { question: "32. Bệnh nhân uống 1800ml nước muối sinh lý chia làm 4 lần mỗi lần cách nhau 15-20p. Trước khi chụp 15p uống 200ml. Thủ thuật này trong kĩ thuật chụp nào:", options: ["Dạ dày", "Ruột non", "Ruột già", "Trực tràng"], answer: 1, explanation: "Chụp ruột non qua đường uống thuốc: cần chụp loạt phim hỗng tràng để xem niêm mạc, sau đó chụp đoạn cuối hồi manh tràng..." },
+        { question: "33 Thuốc cản quang tan trong nước pha dùng trong hệ tiêu hóa có nồng độ:", options: ["1 - 2%", "1 - 2.5%", "1.5 - 2%", "2 - 2.5%"], answer: 0, explanation: "" },
+        { question: "34. Thụt nước chụp đại tràng trực tràng với lượng nước bao nhiêu:", options: ["1000-1200ml", "1200-1400ml", "1400-1600ml", "1600-1800ml"], answer: 2, explanation: "" },
+        { question: "35. Thì muộn trong cắt lớp vinh tính hệ tiết niệu nằm trong khoảng bao nhiêu phút:", options: ["2 - 3 phút", "5 - 10 phút", "10 - 15 phút", "15 - 30 phút"], answer: 2, explanation: "" },
+        { question: "36. Thì nhu mô thận nằm được chụp trong khoảng giây thứ bao nhiêu sau khi tiêm:", options: ["10", "15", "20", "25"], answer: 3, explanation: "" },
+        { question: "37. Thời gian lưu kim sau khi chụp cắt lớp vi tính có tiêm thuốc thường là:", options: ["3 - 5 phút", "5 - 10 phút", "10 - 15 phút", "15 - 30 phút"], answer: 2, explanation: "" },
+        { question: "38. Chụp hệ tiết niệu trước tiêm cần chuẩn bị bệnh nhân:", options: ["Uống nước", "Nhịn tiểu", "Thụt tháo", "Không cần nhịn ăn"], answer: 1, explanation: "" },
+        { question: "39. Thì muộn của hệ tiết niệu có trường cắt như thế nào:", options: ["Cơ hoành - khớp mu", "Thượng thận - khớp mu", "Mào chậu - bàng quang", "Bàng quang - rốn"], answer: 0, explanation: "" },
+        { question: "40. Lỗ gai ngang là hình ảnh có trên đốt sống nào:", options: ["Cổ", "Ngực", "Bụng", "Cùng"], answer: 0, explanation: "" },
+        { question: "41. Cột sống lưng có bao nhiêu đốt sống:", options: ["10", "11", "12", "13"], answer: 2, explanation: "" },
+        { question: "42. Xương cổ chân có tất cả bao nhiêu xương:", options: ["7", "8", "9", "10"], answer: 0, explanation: "Xếp thành 2 hàng: hàng sau và hàng trước. Hàng sau có 2 xương: xương sên, xương gót. Hàng trước có 5 xương: xương hộp, xương ghe, 3 xương chêm." },
+        { question: "43. Động mạch não sau được cấp máu bởi động mạch:", options: ["Cảnh ngoài", "Cảnh trong", "Thông sau", "Thân nền"], answer: 1, explanation: "Động mạch cảnh trong cung cấp máu cho các động mạch não, gồm có động mạch não trước – giữa – sau." },
+        { question: "44. Chấn thương sọ não thường không đi kèm với tổn thương nào:", options: ["Vỡ gãy xương", "Tụ dịch, máu", "Đụng dập", "Nhồi máu"], answer: 3, explanation: "" },
+        { question: "45. Hình ảnh tổn thương dạng mờ hình tam giác đáy ra ngoài đỉnh vào trong trong CT ngực là:", options: ["Viêm", "Lao", "Áp xe", "U phổi"], answer: 0, explanation: "" },
+        { question: "46. Các ổ áp xe thường ngấm thuốc dạng:", options: ["Trung tâm", "Viền", "Không đều", "Không ngấm thuốc"], answer: 1, explanation: "" },
+        { question: "47. Cắt lớp vi tính hố mắt tốt nhất nên cắt theo hướng:", options: ["OM", "Wirchow", "PNO", "Axial"], answer: 0, explanation: "" },
+        { question: "48. Màng não có tất cả bao nhiêu lớp:", options: ["2", "3", "4", "5"], answer: 1, explanation: "Màng cứng, màng nhện, màng nuôi (màng mềm)." },
+        { question: "49. Giáo trình kỹ thuật chụp cắt lớp vi tính có mấy chương:", options: ["4", "5", "6", "7"], answer: 2, explanation: "" }
     ];
 
     let quizData = [];
     let currentQuestionIndex = 0;
     let score = 0;
 
-    // Hàm thuật toán xáo trộn mảng (Fisher-Yates)
+    // Thuật toán xáo trộn mảng (Fisher-Yates)
     function shuffleArray(array) {
         let shuffled = [...array];
         for (let i = shuffled.length - 1; i > 0; i--) {
@@ -238,7 +225,7 @@
 
     // Khởi tạo bài trắc nghiệm
     function initQuiz() {
-        quizData = shuffleArray(originalQuizData); // Xáo trộn câu hỏi
+        quizData = shuffleArray(originalQuizData); 
         currentQuestionIndex = 0;
         score = 0;
         document.getElementById('result-area').style.display = 'none';
@@ -247,25 +234,23 @@
         loadQuestion();
     }
 
-    // Tải câu hỏi hiện tại lên giao diện
+    // Tải câu hỏi lên giao diện
     function loadQuestion() {
         const questionBlock = document.getElementById('question-block');
         const btnNext = document.getElementById('btn-next');
         const counter = document.getElementById('question-counter');
         
-        btnNext.style.display = 'none'; // Ẩn nút Next khi mới load câu hỏi
-        questionBlock.innerHTML = ''; // Xóa nội dung cũ
+        btnNext.style.display = 'none'; 
+        questionBlock.innerHTML = ''; 
         
         counter.innerText = `Câu: ${currentQuestionIndex + 1} / ${quizData.length}`;
         const currentData = quizData[currentQuestionIndex];
 
-        // Tạo phần chữ câu hỏi
         const qText = document.createElement('div');
         qText.className = 'question-text';
         qText.innerText = currentData.question;
         questionBlock.appendChild(qText);
 
-        // Tạo các tùy chọn đáp án
         const optionsContainer = document.createElement('div');
         optionsContainer.className = 'options';
 
@@ -280,7 +265,6 @@
 
         questionBlock.appendChild(optionsContainer);
 
-        // Khung giải thích (ẩn ban đầu)
         const expDiv = document.createElement('div');
         expDiv.id = 'explanation-box';
         expDiv.className = 'explanation';
@@ -290,35 +274,30 @@
         questionBlock.appendChild(expDiv);
     }
 
-    // Xử lý khi người dùng chọn đáp án
+    // Xử lý khi chọn đáp án
     function selectAnswer(selectedDiv, selectedIndex, correctIndex, explanationText, optionsContainer) {
         const allOptions = optionsContainer.querySelectorAll('.option');
         
-        // Vô hiệu hóa tất cả các nút
         allOptions.forEach(opt => opt.classList.add('disabled'));
 
-        // Kiểm tra đúng sai
         if (selectedIndex === correctIndex) {
             selectedDiv.classList.add('correct');
             score++;
             updateScore();
         } else {
             selectedDiv.classList.add('wrong');
-            // Hiện đáp án đúng
             allOptions[correctIndex].classList.add('correct');
         }
 
-        // Hiện giải thích nếu có
         const expBox = document.getElementById('explanation-box');
         if (explanationText !== "") {
             expBox.style.display = 'block';
         }
 
-        // Hiện nút "Câu tiếp theo"
         document.getElementById('btn-next').style.display = 'block';
     }
 
-    // Chuyển sang câu tiếp theo
+    // Chuyển câu tiếp theo
     function nextQuestion() {
         currentQuestionIndex++;
         if (currentQuestionIndex < quizData.length) {
@@ -328,7 +307,6 @@
         }
     }
 
-    // Cập nhật hiển thị điểm
     function updateScore() {
         document.getElementById('score-counter').innerText = `Điểm: ${score}`;
     }
@@ -341,15 +319,11 @@
         document.getElementById('final-score').innerText = `Bạn đã làm đúng ${score} trên tổng số ${quizData.length} câu.`;
     }
 
-    // Bắt đầu lại
     function restartQuiz() {
         initQuiz();
     }
 
-    // Chạy init khi trang vừa load xong
     window.onload = initQuiz;
-
 </script>
-
 </body>
 </html>
